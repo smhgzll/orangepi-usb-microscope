@@ -1,0 +1,11 @@
+FR_general_delete_this_file_after_completion=1
+
+FR_net_change_defaults=1
+FR_net_ethernet_enabled=0
+FR_net_wifi_enabled=1
+FR_net_wifi_ssid='YOUR_2G_WIFI_NAME'
+FR_net_wifi_key='YOUR_WIFI_PASSWORD'
+FR_net_wifi_countrycode='TR'
+
+FR_general_root_password='CHANGE_THIS_ROOT_PASSWORD'
+FR_general_root_password_repeat='CHANGE_THIS_ROOT_PASSWORD'

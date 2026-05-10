@@ -1,0 +1,31 @@
+[Unit]
+Description=USB Microscope PyQt viewer
+After=local-fs.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/microscope
+
+Environment=DISPLAY=:0
+Environment=QT_QPA_PLATFORM=xcb
+Environment=PYTHONUNBUFFERED=1
+Environment=MICROSCOPE_DEVICE=/dev/video1
+Environment=MICROSCOPE_WIDTH=640
+Environment=MICROSCOPE_HEIGHT=480
+Environment=MICROSCOPE_FPS=10
+Environment=MICROSCOPE_DISPLAY_MODE=STRETCH
+
+# Increase this to 15-35 seconds if Wi-Fi/SSH needs more time before the GUI starts.
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/xinit /opt/microscope/start-gui.sh -- /usr/bin/X :0 -nocursor vt1
+
+# Keep this disabled while testing. It prevents boot loops if the GUI fails.
+Restart=no
+
+StandardOutput=append:/var/log/microscope.log
+StandardError=append:/var/log/microscope.err
+
+[Install]
+WantedBy=multi-user.target

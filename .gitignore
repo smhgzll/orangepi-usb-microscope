@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.err
+microscope_snapshots/
+.DS_Store
